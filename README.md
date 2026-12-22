@@ -30,7 +30,7 @@
 
 قبل استقبال استفسارات العملاء، حدّث بيانات التواصل التالية:
 
-- نطاق النشر الحالي `https://topiz-720v.netlify.app/`. إذا أُضيف نطاق مخصص، حدّثه في صفحات HTML و`robots.txt` و`sitemap.xml` و`siteOrigin` داخل `scripts/build-services.mjs`.
+- رابط النشر العام عبر GitHub Pages: `https://ewaida74.github.io/TOPIZ/`. ملف `.github/workflows/deploy-pages.yml` ينشر جذر الموقع تلقائيًا بعد كل push إلى `main`.
 - phoneDisplay وwhatsappNumber ما زالا يستخدمان رقمًا مؤقتًا؛ استبدلهما برقم التواصل الصحيح قبل استقبال العملاء.
 - بطاقة المشاركة الاجتماعية `assets/images/og-cover.png` بمقاس 1200×630.
 - الإحصاءات ونتائج الأعمال والشهادات في الصفحة الرئيسية بيانات تجريبية؛ استبدلها بقيم ودراسات وشهادات معتمدة. الأسعار في صفحات الخدمات أمثلة استرشادية تُراجع قبل النشر.
@@ -43,4 +43,4 @@
 
 ## النشر
 
-شغّل مولّد صفحات الخدمات بعد تعديل بياناتها. صفحات الموقع وبيانات canonical وOpen Graph وJSON-LD و`robots.txt` و`sitemap.xml` مهيأة لنطاق Netlify الحالي. لا يلزم bundler أو أمر build إضافي على منصة الاستضافة.
+شغّل مولّد صفحات الخدمات بعد تعديل بياناتها. صفحات الموقع وبيانات canonical وOpen Graph وJSON-LD و`sitemap.xml` مهيأة لمسار GitHub Pages الحالي. النشر يتم تلقائيًا عبر GitHub Actions من جذر المستودع.
