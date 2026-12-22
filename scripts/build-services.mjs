@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDirectory, '..');
+const siteOrigin = 'https://topiz-720v.netlify.app';
+const socialImage = `${siteOrigin}/assets/images/og-cover.png`;
 const templatePath = path.join(root, 'assets/templates/service-page.html');
 const dataPath = path.join(root, 'assets/js/site-data.js');
 const template = fs.readFileSync(templatePath, 'utf8');
@@ -50,19 +52,17 @@ function renderJsonLd(service) {
     '@type':'Service',
     name:service.title,
     description:service.intro,
-    url:`https://YOUR-DOMAIN.com/services/${service.slug}.html`,
-    image:'https://YOUR-DOMAIN.com/assets/images/og-cover.jpg',
+    url:`${siteOrigin}/services/${service.slug}.html`,
+    image:socialImage,
     provider:{
       '@type':'ProfessionalService',
       name:'TOPIZ',
-      url:'https://YOUR-DOMAIN.com/',
-      logo:'https://YOUR-DOMAIN.com/assets/images/logo-static.png',
-      image:'https://YOUR-DOMAIN.com/assets/images/og-cover.jpg',
+      url:`${siteOrigin}/`,
+      logo:`${siteOrigin}/assets/images/logo-static.png`,
+      image:socialImage,
       sameAs:siteData.sameAs,
-      telephone:'TODO: replace with the published phone',
       address:{
         '@type':'PostalAddress',
-        streetAddress:'TODO: add published street address',
         addressLocality:'Faiyum',
         addressCountry:'EG',
       },
@@ -76,8 +76,9 @@ for (const service of siteData.services) {
   const values = {
     '%%TITLE%%':`${service.title} — TOPIZ | الفيوم`,
     '%%DESCRIPTION%%':service.intro,
-    '%%CANONICAL%%':`https://YOUR-DOMAIN.com/services/${service.slug}.html`,
-    '%%OG_URL%%':`https://YOUR-DOMAIN.com/services/${service.slug}.html`,
+    '%%CANONICAL%%':`${siteOrigin}/services/${service.slug}.html`,
+    '%%OG_URL%%':`${siteOrigin}/services/${service.slug}.html`,
+    '%%OG_IMAGE%%':socialImage,
     '%%SLUG%%':service.slug,
     '%%SERVICE_CONTENT%%':renderService(service),
     '%%SERVICE_JSON_LD%%':renderJsonLd(service),
