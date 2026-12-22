@@ -7,6 +7,9 @@
 .service-card-inner{display:block}
 
 .service-card-face { -webkit-backface-visibility: hidden; }
+.service-card-inner { -webkit-transform-style: preserve-3d; }
+.service-card.is-flipped .service-card-inner { -webkit-transform: rotateY(180deg); }
+.service-card-back { -webkit-transform: rotateY(180deg); }
 .service-number { direction: ltr; unicode-bidi: isolate; align-self: flex-start; }
 @media (max-width: 700px) {
   .service-card-front h3 { padding-inline-end: 2rem; max-width: 100%; font-size: 1rem; overflow-wrap: anywhere; }

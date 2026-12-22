@@ -6,7 +6,6 @@ const languageKey = 'topiz-language';
 const legacyLanguageKey = 'pulse-pixel-language';
 let currentLanguage = readInitialLanguage();
 let stickyServiceCtaScrollAttached = false;
-let cardObserver;
 
 function safeStorageGet(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -199,19 +198,25 @@ function initSlider() {
 
 function initCardFlip() {
   const cards = document.querySelectorAll('.service-card');
-  cardObserver?.disconnect();
 
   if (window.matchMedia('(hover: none)').matches) {
-    cardObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.target.classList.toggle('is-flipped', entry.isIntersecting));
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    cards.forEach((card) => cardObserver.observe(card));
+    cards.forEach((card) => {
+      const link = card.querySelector('.service-card-link');
+      if (!link || link.dataset.flipInitialized === 'true') return;
+      link.dataset.flipInitialized = 'true';
+      link.addEventListener('click', (event) => {
+        if (card.classList.contains('is-flipped')) return;
+        event.preventDefault();
+        cards.forEach((otherCard) => otherCard.classList.remove('is-flipped'));
+        card.classList.add('is-flipped');
+      });
+    });
     return;
   }
 
   cards.forEach((card) => {
-    if (card.dataset.flipInitialized === 'true') return;
-    card.dataset.flipInitialized = 'true';
+    if (card.dataset.hoverFlipInitialized === 'true') return;
+    card.dataset.hoverFlipInitialized = 'true';
     ['mouseenter', 'focusin'].forEach((type) => card.addEventListener(type, () => card.classList.add('is-flipped')));
     ['mouseleave', 'focusout'].forEach((type) => card.addEventListener(type, () => card.classList.remove('is-flipped')));
   });
