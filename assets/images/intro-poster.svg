@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-label="Abstract dark blue video poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#020817"/>
+      <stop offset=".55" stop-color="#06113a"/>
+      <stop offset="1" stop-color="#00051d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".66" cy=".42" r=".55">
+      <stop stop-color="#6e87ff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#314bdb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#91a7ff" stop-opacity=".06"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="64"/></filter>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg)"/>
+  <ellipse cx="480" cy="520" rx="360" ry="390" fill="url(#glow)" filter="url(#blur)"/>
+  <circle cx="430" cy="570" r="280" fill="none" stroke="url(#line)" stroke-width="2"/>
+  <circle cx="430" cy="570" r="220" fill="none" stroke="#b9c5ff" stroke-opacity=".2"/>
+  <circle cx="430" cy="570" r="160" fill="none" stroke="#b9c5ff" stroke-opacity=".12"/>
+  <path d="M-80 1000c220-170 460-150 820-30v420H-80z" fill="#000b58" fill-opacity=".5"/>
+  <circle cx="430" cy="570" r="340" fill="none" stroke="#fff" stroke-opacity=".12" stroke-dasharray="3 16"/>
+</svg>

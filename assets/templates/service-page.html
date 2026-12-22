@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/intro-guard.js"></script>
+  <meta name="theme-color" content="#000B58">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <title>%%TITLE%%</title>
+  <meta name="description" content="%%DESCRIPTION%%">
+  <link rel="canonical" href="%%CANONICAL%%">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="%%OG_URL%%">
+  <meta property="og:site_name" content="TOPIZ">
+  <meta property="og:title" content="%%TITLE%%">
+  <meta property="og:description" content="%%DESCRIPTION%%">
+  <!-- TODO: Add assets/images/og-cover.jpg at 1200x630 before launch. -->
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/assets/images/og-cover.jpg">
+  <meta property="og:locale" content="ar_EG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="%%TITLE%%">
+  <meta name="twitter:description" content="%%DESCRIPTION%%">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <script type="application/ld+json">%%SERVICE_JSON_LD%%</script>
+</head>
+<body class="page-service">
+  <a class="skip-link" href="#service-content">تخطّي إلى المحتوى</a>
+  <header class="site-header" data-header>
+    <a class="topiz-logo" href="../index.html" aria-label="TOPIZ - Media Production Creative"><img class="topiz-logo-static" src="../assets/images/logo-static.png" alt="TOPIZ - Media Production Creative" draggable="false"><img class="topiz-logo-blades" src="../assets/images/logo-blades.png" alt="" aria-hidden="true" draggable="false"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="فتح القائمة" data-i18n-aria-open="navToggleOpen" data-i18n-aria-close="navToggleClose"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="القائمة الرئيسية" data-i18n-aria="mainNavLabel"><a href="../index.html#services" data-i18n="navServices">خدماتنا</a><a href="../index.html#work" data-i18n="navWork">أعمالنا</a><a href="../index.html#about" data-i18n="navAbout">عن الوكالة</a><a href="../index.html#contact" data-i18n="navContact">تواصل معنا</a><button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English" data-i18n-aria="languageToggleLabel">EN <span aria-hidden="true">↗</span></button><a class="button button-small button-light" href="../index.html#contact"><span data-i18n="navStart">ابدأ مشروعك</span><span aria-hidden="true">↙</span></a></nav>
+  </header>
+  <main id="service-content" data-service-page="%%SLUG%%">
+%%SERVICE_CONTENT%%
+  </main>
+  <footer class="site-footer"><div class="footer-main"><a class="topiz-logo brand-footer" href="../index.html" aria-label="TOPIZ - Media Production Creative"><img class="topiz-logo-static" src="../assets/images/logo-static.png" alt="TOPIZ - Media Production Creative" draggable="false"><img class="topiz-logo-blades" src="../assets/images/logo-blades.png" alt="" aria-hidden="true" draggable="false"></a><p data-i18n="footerLine">أفكار أذكى. حضور أقوى.<br>نتائج تكبر معك.</p><div class="footer-links"><a href="../index.html#services" data-i18n="navServices">خدماتنا</a><a href="../index.html#work" data-i18n="navWork">أعمالنا</a><a href="../index.html#contact" data-i18n="navContact">تواصل معنا</a></div><div class="footer-address"><span data-i18n="footerLocation">الفيوم، مصر</span><a data-whatsapp href="https://wa.me/201000000000" data-i18n="footerWhatsApp">محادثة واتساب ↗</a><span data-phone-display>+20 100 000 0000</span></div></div><div class="footer-bottom"><span>© <span data-year></span> TOPIZ</span><span data-i18n="footerRights">صُنع بعناية في الفيوم</span><a href="#service-content" data-i18n="backTop">إلى الأعلى ↑</a></div></footer>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/js/site-data.js"></script>
+  <script src="../assets/js/language-fallback.js"></script>
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

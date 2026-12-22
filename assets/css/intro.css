@@ -1,0 +1,116 @@
+:root {
+  color-scheme: dark;
+  --intro-bg: #000;
+  --intro-white: #fff;
+  --intro-red: #ff1414;
+  --intro-poster: url("../images/intro-poster.svg");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--intro-bg);
+}
+
+body {
+  color: var(--intro-white);
+  font-family: Arial, sans-serif;
+}
+
+.intro-screen {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--intro-bg) var(--intro-poster) center / cover no-repeat;
+  opacity: 1;
+  transition: opacity .2s ease;
+}
+
+.intro-screen.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-video {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: var(--intro-bg) var(--intro-poster) center / cover no-repeat;
+}
+
+.intro-screen::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .3), transparent 28%, transparent 72%, rgba(0, 0, 0, .24));
+  content: "";
+  pointer-events: none;
+}
+
+.intro-screen.is-reduced-motion .intro-video,
+.intro-screen.is-video-error .intro-video {
+  visibility: hidden;
+}
+
+.intro-skip {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-top));
+  inset-inline-end: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  padding: .65rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .5);
+  color: var(--intro-white);
+  font: 600 .8rem/1.2 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  border-color: var(--intro-red);
+  outline: 2px solid var(--intro-red);
+  outline-offset: 3px;
+}
+
+.intro-noscript {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 1.5rem;
+  inset-inline: 1rem;
+  text-align: center;
+  color: var(--intro-white);
+  font-size: .85rem;
+}
+
+.intro-noscript a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen {
+    transition: none;
+  }
+
+  .intro-video {
+    visibility: hidden;
+  }
+}

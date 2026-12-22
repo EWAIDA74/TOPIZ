@@ -1,0 +1,22 @@
+/* Let the document direction place the logo and navigation naturally. */
+.site-header {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.primary-nav {
+  min-width: 0;
+}
+
+/* Keep the expandable menu below the header controls at tablet and mobile sizes. */
+@media (max-width: 900px) {
+  .primary-nav {
+    top: auto;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    max-height: calc(100vh - 6rem);
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    padding: 1rem var(--gutter) 1.5rem;
+  }
+}
