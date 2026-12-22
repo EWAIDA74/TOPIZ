@@ -261,7 +261,8 @@ Object.assign(window.TOPIZ_SITE_DATA.translations.ar, {
   nextTestimonial:'الرأي التالي',
   testimonialSectionLabel:'آراء العملاء',
   whatsappLinkLabel:'راسل TOPIZ مباشرة عبر واتساب',
-  contactFollow:'تابعنا على'
+  contactFollow:'تابعنا على',
+  skipLink:'تخطّي إلى المحتوى'
 });
 
 Object.assign(window.TOPIZ_SITE_DATA.translations.en, {
@@ -283,5 +284,6 @@ Object.assign(window.TOPIZ_SITE_DATA.translations.en, {
   previousTestimonial:'Previous testimonial',
   nextTestimonial:'Next testimonial',
   testimonialSectionLabel:'Client testimonials',
-  whatsappLinkLabel:'Contact TOPIZ directly on WhatsApp'
+  whatsappLinkLabel:'Contact TOPIZ directly on WhatsApp',
+  skipLink:'Skip to content'
 });

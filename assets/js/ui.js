@@ -6,6 +6,7 @@ const languageKey = 'topiz-language';
 const legacyLanguageKey = 'pulse-pixel-language';
 let currentLanguage = readInitialLanguage();
 let stickyServiceCtaScrollAttached = false;
+let cardObserver;
 
 function safeStorageGet(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -113,8 +114,8 @@ function initContactForm() {
     const service = siteData.services.find((item) => item.slug === serviceSlug);
     const serviceName = service ? (currentLanguage === 'en' ? service.titleEn : service.title) : '';
     const message = currentLanguage === 'en'
-      ? `Hello TOPIZ, my name is ${values.get('name')}. Phone: ${values.get('phone')}. I'm interested in ${serviceName}. ${values.get('message') || ''}`
-      : `مرحبًا TOPIZ، اسمي ${values.get('name')}. رقم الموبايل: ${values.get('phone')}. مهتم بخدمة ${serviceName}. ${values.get('message') || ''}`;
+      ? `Hello TOPIZ, my name is ${values.get('name')}. I'm interested in ${serviceName}. ${values.get('message') || ''}`
+      : `مرحبًا TOPIZ، اسمي ${values.get('name')}. مهتم بخدمة ${serviceName}. ${values.get('message') || ''}`;
     window.open(whatsappLink(message), '_blank', 'noopener,noreferrer');
   });
 }
@@ -197,21 +198,22 @@ function initSlider() {
 }
 
 function initCardFlip() {
-  document.querySelectorAll('.service-card').forEach((card) => {
+  const cards = document.querySelectorAll('.service-card');
+  cardObserver?.disconnect();
+
+  if (window.matchMedia('(hover: none)').matches) {
+    cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-flipped', entry.isIntersecting));
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    cards.forEach((card) => cardObserver.observe(card));
+    return;
+  }
+
+  cards.forEach((card) => {
     if (card.dataset.flipInitialized === 'true') return;
     card.dataset.flipInitialized = 'true';
-    const link = card.querySelector('a');
-    card.addEventListener('mouseenter', () => card.classList.add('is-flipped'));
-    card.addEventListener('mouseleave', () => card.classList.remove('is-flipped'));
-    link?.addEventListener('click', (event) => {
-      if (window.matchMedia('(hover: none)').matches && link.dataset.touchArmed !== 'true') {
-        event.preventDefault();
-        link.dataset.touchArmed = 'true';
-        card.classList.add('is-flipped');
-      }
-    });
-    card.addEventListener('focusin', () => card.classList.add('is-flipped'));
-    card.addEventListener('focusout', () => card.classList.remove('is-flipped'));
+    ['mouseenter', 'focusin'].forEach((type) => card.addEventListener(type, () => card.classList.add('is-flipped')));
+    ['mouseleave', 'focusout'].forEach((type) => card.addEventListener(type, () => card.classList.remove('is-flipped')));
   });
 }
 

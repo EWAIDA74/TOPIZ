@@ -105,6 +105,29 @@ body {
   color: inherit;
 }
 
+@media (max-aspect-ratio: 5/4) {
+  .intro-screen:not(.is-video-error):not(.is-reduced-motion) {
+    background: var(--intro-bg);
+    transition: opacity .2s ease, background-color .4s ease;
+  }
+
+  .intro-screen.is-logo:not(.is-video-error) { background-color: #010e4c; }
+
+  .intro-video {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-screen {
     transition: none;

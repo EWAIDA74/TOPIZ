@@ -76,9 +76,11 @@ export function initMotion() {
     } else animate();
   });
 
-  if (!reduceMotion && window.gsap && window.ScrollTrigger) {
+  const hero = document.querySelector('.hero');
+  const heroVisual = document.querySelector('.hero-visual');
+  if (!reduceMotion && hero && heroVisual && window.gsap && window.ScrollTrigger) {
     window.gsap.registerPlugin(window.ScrollTrigger);
-    window.gsap.to('.hero-visual', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    window.gsap.to(heroVisual, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   }
 }
 

@@ -8,6 +8,7 @@
   const safeGet = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const safeSet = (key, value) => { try { localStorage.setItem(key, value); } catch { /* The current page still works. */ } };
   let language = safeGet(storageKey);
+  let cardObserver;
   if (language !== 'ar' && language !== 'en') {
     language = safeGet(legacyStorageKey) === 'en' ? 'en' : 'ar';
     safeSet(storageKey, language);
@@ -27,20 +28,21 @@
             </a>
           </article>`;
       }).join('');
-      grid.querySelectorAll('.service-card').forEach((card) => {
-        card.addEventListener('mouseenter', () => card.classList.add('is-flipped'));
-        card.addEventListener('mouseleave', () => card.classList.remove('is-flipped'));
-        card.addEventListener('focusin', () => card.classList.add('is-flipped'));
-        card.addEventListener('focusout', () => card.classList.remove('is-flipped'));
-        card.querySelector('a')?.addEventListener('click', (event) => {
-          const link = event.currentTarget;
-          if (matchMedia('(hover: none)').matches && link.dataset.touchArmed !== 'true') {
-            event.preventDefault();
-            link.dataset.touchArmed = 'true';
-            card.classList.add('is-flipped');
-          }
+      const cards = grid.querySelectorAll('.service-card');
+      cardObserver?.disconnect();
+      if (window.matchMedia('(hover: none)').matches) {
+        cardObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => entry.target.classList.toggle('is-flipped', entry.isIntersecting));
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        cards.forEach((card) => cardObserver.observe(card));
+      } else {
+        cards.forEach((card) => {
+          if (card.dataset.flipInitialized === 'true') return;
+          card.dataset.flipInitialized = 'true';
+          ['mouseenter', 'focusin'].forEach((type) => card.addEventListener(type, () => card.classList.add('is-flipped')));
+          ['mouseleave', 'focusout'].forEach((type) => card.addEventListener(type, () => card.classList.remove('is-flipped')));
         });
-      });
+      }
     }
     const select = document.querySelector('[data-service-select]');
     if (select) {

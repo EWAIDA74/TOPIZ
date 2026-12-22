@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDirectory, '..');
-const siteOrigin = 'https://ewaida74.github.io/TOPIZ';
+const siteOrigin = 'https://topiz-720v.netlify.app';
 const socialImage = `${siteOrigin}/assets/images/og-cover.png`;
 const templatePath = path.join(root, 'assets/templates/service-page.html');
 const dataPath = path.join(root, 'assets/js/site-data.js');

@@ -5,3 +5,9 @@
 .page-service .detail-hero-copy>p:not(.eyebrow),.page-service .detail-dark .detail-section-heading>p{color:rgba(255,255,255,.9)}
 .page-service .detail-dark .benefit-list li{color:var(--white)}
 .service-card-inner{display:block}
+
+.service-card-face { -webkit-backface-visibility: hidden; }
+.service-number { direction: ltr; unicode-bidi: isolate; align-self: flex-start; }
+@media (max-width: 700px) {
+  .service-card-front h3 { padding-inline-end: 2rem; max-width: 100%; font-size: 1rem; overflow-wrap: anywhere; }
+}

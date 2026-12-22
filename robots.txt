@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ewaida74.github.io/TOPIZ/sitemap.xml
+Sitemap: https://topiz-720v.netlify.app/sitemap.xml

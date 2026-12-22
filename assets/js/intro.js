@@ -42,6 +42,8 @@
     window.setTimeout(() => window.location.replace(destination.href), reducedMotion ? 0 : 200);
   };
 
+  window.setTimeout(enterSite, 12000);
+
   skipButton?.addEventListener('click', enterSite);
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') enterSite();
@@ -50,6 +52,7 @@
   if (reducedMotion) {
     video?.pause();
     screen?.classList.add('is-reduced-motion');
+    enterSite();
     return;
   }
 
@@ -59,6 +62,9 @@
     video.volume = 0;
     video.addEventListener('ended', enterSite, { once: true });
     video.addEventListener('error', () => screen?.classList.add('is-video-error'), { once: true });
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= 3.8) screen?.classList.add('is-logo');
+    });
   }
 
   const interactionEvents = ['pointerdown', 'touchstart', 'keydown'];
