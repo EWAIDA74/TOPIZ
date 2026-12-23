@@ -13,6 +13,36 @@
     safeSet(storageKey, language);
   }
 
+  // Touch screens: the finger acts like the mouse pointer
+  function bindTouchFlip() {
+    if (window.topizTouchFlip) return;
+    window.topizTouchFlip = true;
+    let wasFlipped = false;
+    const flipOnly = (card) => document.querySelectorAll('.service-card').forEach((item) => {
+      item.classList.toggle('is-flipped', item === card);
+    });
+
+    document.addEventListener('touchstart', (event) => {
+      const card = event.target.closest?.('.service-card') || null;
+      wasFlipped = Boolean(card?.classList.contains('is-flipped'));
+      flipOnly(card);
+    }, { passive: true });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest?.('.service-card-link')) return;
+      if (event.detail !== 0 && !wasFlipped) event.preventDefault();
+    }, true);
+
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.service-card.is-flipped').forEach((card) => {
+        const box = card.getBoundingClientRect();
+        if (box.bottom < 80 || box.top > window.innerHeight - 40) card.classList.remove('is-flipped');
+      });
+    }, { passive: true });
+
+    window.addEventListener('pageshow', () => flipOnly(null));
+  }
+
   function renderCards(lang) {
     const grid = document.querySelector('[data-services-grid]');
     if (grid) {
@@ -29,16 +59,7 @@
       }).join('');
       const cards = grid.querySelectorAll('.service-card');
       if (window.matchMedia('(hover: none)').matches) {
-        cards.forEach((card) => {
-          const link = card.querySelector('.service-card-link');
-          if (!link) return;
-          link.addEventListener('click', (event) => {
-            if (card.classList.contains('is-flipped')) return;
-            event.preventDefault();
-            cards.forEach((otherCard) => otherCard.classList.remove('is-flipped'));
-            card.classList.add('is-flipped');
-          });
-        });
+        bindTouchFlip();
       } else {
         cards.forEach((card) => {
           if (card.dataset.hoverFlipInitialized === 'true') return;

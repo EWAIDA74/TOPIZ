@@ -14,3 +14,7 @@
 @media (max-width: 700px) {
   .service-card-front h3 { padding-inline-end: 2rem; max-width: 100%; font-size: 1rem; overflow-wrap: anywhere; }
 }
+
+.service-card-face { transition: visibility 0s linear .1s; }
+.service-card:not(.is-flipped) .service-card-back,
+.service-card.is-flipped .service-card-front { visibility: hidden; }
