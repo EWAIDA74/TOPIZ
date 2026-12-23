@@ -1,5 +1,5 @@
 import { siteData } from './site-data-module.js';
-import { renderServiceCards, renderServiceDetail } from './content.js';
+import { renderServiceCards, renderServiceDetail } from './content.js?v=20261223-card-arrows-removed';
 import { observeRevealElements, updateCounterLocale } from './motion.js';
 
 const languageKey = 'topiz-language';

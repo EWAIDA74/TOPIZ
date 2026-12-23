@@ -26,8 +26,8 @@ export function renderServiceCards(lang = 'ar') {
       <article class="service-card" data-reveal style="--reveal-delay:${(index % 4) * 80}ms">
         <a class="service-card-link" href="services/${escapeHtml(service.slug)}.html" aria-label="${escapeHtml(lang === 'en' ? 'Explore' : 'استكشف')} ${escapeHtml(title)}">
           <span class="service-card-inner">
-            <span class="service-card-face service-card-front"><img loading="lazy" src="${escapeHtml(service.image)}" alt="${escapeHtml(title)} — ${escapeHtml(category)}"><span class="service-card-front-content"><span class="service-number">0${index + 1} / 08</span><h3>${escapeHtml(title)}</h3><span class="service-arrow" aria-hidden="true">↙</span></span></span>
-            <span class="service-card-face service-card-back"><span class="service-card-back-content"><strong>${escapeHtml(short)}</strong><small>${escapeHtml(lang === 'en' ? 'Explore service' : 'اكتشف الخدمة')} ↙</small></span></span>
+            <span class="service-card-face service-card-front"><img loading="lazy" src="${escapeHtml(service.image)}" alt="${escapeHtml(title)} — ${escapeHtml(category)}"><span class="service-card-front-content"><span class="service-number">0${index + 1} / 08</span><h3>${escapeHtml(title)}</h3></span></span>
+            <span class="service-card-face service-card-back"><span class="service-card-back-content"><strong>${escapeHtml(short)}</strong><small>${escapeHtml(lang === 'en' ? 'Explore service' : 'اكتشف الخدمة')}</small></span></span>
           </span>
         </a>
       </article>`;

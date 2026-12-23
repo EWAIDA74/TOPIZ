@@ -53,7 +53,7 @@
         return `
           <article class="service-card" data-reveal>
             <a class="service-card-link" href="services/${service.slug}.html" aria-label="${lang === 'en' ? 'Explore' : 'استكشف'} ${title}">
-              <span class="service-card-inner"><span class="service-card-face service-card-front"><img loading="lazy" src="${service.image}" alt="${title} — ${content.category}"><span class="service-card-front-content"><span class="service-number">0${index + 1} / 08</span><h3>${title}</h3><span class="service-arrow" aria-hidden="true">↙</span></span></span><span class="service-card-face service-card-back"><span class="service-card-back-content"><strong>${short}</strong><small>${lang === 'en' ? 'Explore service' : 'اكتشف الخدمة'} ↙</small></span></span></span>
+              <span class="service-card-inner"><span class="service-card-face service-card-front"><img loading="lazy" src="${service.image}" alt="${title} — ${content.category}"><span class="service-card-front-content"><span class="service-number">0${index + 1} / 08</span><h3>${title}</h3></span></span><span class="service-card-face service-card-back"><span class="service-card-back-content"><strong>${short}</strong><small>${lang === 'en' ? 'Explore service' : 'اكتشف الخدمة'}</small></span></span></span>
             </a>
           </article>`;
       }).join('');

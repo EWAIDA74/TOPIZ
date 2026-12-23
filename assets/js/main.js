@@ -1,5 +1,5 @@
 import { initMotion } from './motion.js';
-import { initUI } from './ui.js?v=20261223-cards';
+import { initUI } from './ui.js?v=20261223-card-arrows-removed';
 
 try {
   initUI();
