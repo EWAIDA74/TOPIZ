@@ -1,0 +1,214 @@
+.ring {
+  position: relative;
+  height: clamp(32rem, 85svh, 46rem);
+  margin-block-start: clamp(3rem, 7vw, 6rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #05061c;
+  color: #fff;
+  perspective: 1000px;
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+}
+
+.ring-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26rem;
+  height: 26rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff 0, #aab4ff55 5%, #1a2a9a33 25%, transparent 65%);
+  pointer-events: none;
+}
+
+.ring-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.ring-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(9rem, 22vw, 19rem);
+  aspect-ratio: 16 / 11;
+  padding: .4rem;
+  border: 0;
+  border-radius: .8rem;
+  background: var(--c);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.ring-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: .5rem;
+  pointer-events: none;
+}
+
+.ring-tag {
+  position: absolute;
+  inset-inline-start: .9rem;
+  bottom: .8rem;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 1px 8px #000;
+}
+
+.ring-card:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.ring-label {
+  position: absolute;
+  z-index: 600;
+  right: 8rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  pointer-events: none;
+}
+
+.ring-label strong {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font: 700 clamp(1.5rem, 4vw, 3rem) / 1.3 var(--font-display);
+}
+
+.ring-label strong::before {
+  flex: none;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--c);
+  content: '';
+}
+
+.ring-label small {
+  opacity: .7;
+}
+
+.ring-nav {
+  position: absolute;
+  z-index: 601;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  gap: .5rem;
+}
+
+.ring-nav button,
+.ring-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #0008;
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.ring-panel {
+  position: absolute;
+  z-index: 600;
+  top: 50%;
+  right: 4%;
+  width: min(34%, 22rem);
+  transform: translate(2rem, -50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: .4s;
+  text-align: start;
+}
+
+.ring-panel h3 {
+  margin: .2rem 0;
+  font: 700 clamp(1.8rem, 3.5vw, 3rem) / 1.3 var(--font-display);
+}
+
+.ring-panel p {
+  margin: 0 0 1rem;
+  opacity: .75;
+}
+
+.ring-panel b {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: var(--c);
+  font-size: 1.6rem;
+}
+
+.ring-panel a {
+  display: inline-block;
+  padding: .7rem 1.3rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #000b58;
+  font-weight: 800;
+}
+
+.ring-close {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.ring.is-open .ring-panel {
+  transform: translate(0, -50%);
+  opacity: 1;
+  visibility: visible;
+}
+
+.ring.is-open .ring-label {
+  opacity: 0;
+}
+
+.ring.is-open .ring-card,
+.ring.closing .ring-card {
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .5s;
+}
+
+.work-grid[hidden] {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  .ring {
+    margin-block-start: 2.5rem;
+  }
+
+  .ring-panel {
+    top: auto;
+    right: 1.25rem;
+    bottom: 4.75rem;
+    left: 1.25rem;
+    width: auto;
+    transform: translateY(2rem);
+  }
+
+  .ring.is-open .ring-panel {
+    transform: none;
+  }
+
+  .ring-close {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+  }
+
+  .ring-panel b {
+    margin-bottom: .6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring * {
+    transition: none !important;
+  }
+}
